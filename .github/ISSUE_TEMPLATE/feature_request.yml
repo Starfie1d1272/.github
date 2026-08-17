@@ -1,0 +1,58 @@
+name: 功能建议 / Feature request
+description: 提出新功能、改进或行为调整建议 / Suggest a feature, improvement, or behavior change
+title: "[Feature] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        功能建议最好从要解决的问题出发，而不仅仅描述一个实现方案。
+        Feature requests are most useful when they start from the problem to be solved, not only a proposed implementation.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 问题或需求 / Problem or need
+      description: 现在存在什么问题、限制或需求？ / What problem, limitation, or need are you trying to address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案 / Proposed solution
+      description: 你希望看到什么样的行为或功能？ / What behavior or feature would you like to see?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 其他方案 / Alternatives considered
+      description: 是否考虑过其他做法或现有 workaround？ / Have you considered other approaches or existing workarounds?
+    validations:
+      required: false
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: 使用场景与影响 / Use case and impact
+      description: 谁会使用它？在什么场景下有价值？ / Who would use this, and in what situations would it be useful?
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 其他信息 / Additional context
+      description: 原型、截图、参考实现、相关 Issue 或其他资料。 / Mockups, screenshots, references, related issues, or other context.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前检查 / Before submitting
+      options:
+        - label: 我已经简单搜索过现有 Issue，没有发现明显重复建议。 / I searched existing issues and did not find an obvious duplicate.
+          required: true

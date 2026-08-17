@@ -1,0 +1,82 @@
+name: Bug 报告 / Bug report
+description: 报告可复现的问题或异常行为 / Report a reproducible problem or unexpected behavior
+title: "[Bug] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你报告问题。请尽量提供足够的信息以便理解和复现。
+        Thanks for reporting an issue. Please provide enough information to understand and reproduce the problem.
+
+        **安全漏洞请不要在这里公开披露。请参阅 SECURITY.md。**
+        **Do not disclose security vulnerabilities here. Please follow SECURITY.md.**
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述 / What happened?
+      description: 请说明实际发生了什么。 / Describe the observed behavior.
+      placeholder: 请简要、具体地描述问题……
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为 / Expected behavior
+      description: 你原本认为应该发生什么？ / What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: 请尽量提供最小、稳定的复现步骤。 / Provide the smallest reliable reproduction you can.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 环境信息 / Environment
+      description: 提供与问题有关的系统、版本、运行时或其他环境信息。 / Include relevant OS, version, runtime, or environment details.
+      placeholder: |
+        OS:
+        Version / Commit:
+        Runtime:
+        Other:
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图 / Logs or screenshots
+      description: 如有必要，可提供经过检查和脱敏的日志、错误信息或截图。 / Add sanitized logs, errors, or screenshots if useful.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 其他信息 / Additional context
+      description: 其他可能有帮助的信息。 / Anything else that may help.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前检查 / Before submitting
+      options:
+        - label: 我已经简单搜索过现有 Issue，没有发现明显重复项。 / I searched existing issues and did not find an obvious duplicate.
+          required: true
+        - label: 这不是需要私下报告的安全漏洞。 / This is not a security vulnerability that should be reported privately.
+          required: true
