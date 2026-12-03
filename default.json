@@ -1,0 +1,59 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "timezone": "Asia/Tokyo",
+  "schedule": [
+    "before 4am on monday"
+  ],
+  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 2,
+  "prHourlyLimit": 0,
+  "automergeType": "pr",
+  "platformAutomerge": true,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": [
+      "before 4am on monday"
+    ]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "schedule": [
+      "at any time"
+    ],
+    "minimumReleaseAge": "0 days"
+  },
+  "packageRules": [
+    {
+      "description": "Pin GitHub Actions to commit SHA",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "pinDigests": true
+    },
+    {
+      "description": "Group Tauri JS and Rust packages together",
+      "matchPackagePatterns": [
+        "^@tauri-apps/",
+        "^tauri"
+      ],
+      "groupName": "tauri",
+      "groupSlug": "tauri"
+    },
+    {
+      "description": "Group and automerge non-breaking updates",
+      "matchIsBreaking": false,
+      "groupName": "all non-breaking dependencies",
+      "groupSlug": "all-non-breaking",
+      "automerge": true
+    },
+    {
+      "description": "Require manual review for breaking updates",
+      "matchIsBreaking": true,
+      "automerge": false
+    }
+  ]
+}
