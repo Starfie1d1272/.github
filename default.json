@@ -54,6 +54,21 @@
       "description": "Require manual review for breaking updates",
       "matchIsBreaking": true,
       "automerge": false
+    },
+    {
+      "description": "Group first-party CS2 Toolkit updates",
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "@cs2-toolkit/*"
+      ],
+      "groupName": "CS2 Toolkit",
+      "groupSlug": "cs2-toolkit",
+      "schedule": [
+        "at any time"
+      ],
+      "minimumReleaseAge": "0 days"
     }
   ]
 }
