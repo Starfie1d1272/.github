@@ -50,6 +50,12 @@ Pull Request 应尽量保持**范围明确、目的单一、可以独立审查**
 
 如果这一部分没有特殊内容，可以写 `None`。
 
+### 标题 / Title
+
+When a repository opts into the shared PR-title workflow, use `type(scope)!: summary` (scope and `!` are optional). Allowed types are `feat`, `fix`, `refactor`, `docs`, `ci`, `chore`, `test`, `perf`, `build`, `release`, and `revert`. The same format accepts Renovate titles such as `chore(deps): update dependency …`.
+
+仓库主动启用共享 PR 标题检查时，标题使用 `type(scope)!: 简短说明`（scope 和 `!` 可选）。允许类型：`feat`、`fix`、`refactor`、`docs`、`ci`、`chore`、`test`、`perf`、`build`、`release`、`revert`。Renovate 常见标题如 `chore(deps): update dependency …` 也符合该格式。
+
 ## 修改原则
 
 请尽量：

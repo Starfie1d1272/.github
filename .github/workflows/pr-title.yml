@@ -1,0 +1,28 @@
+name: PR title
+on:
+  workflow_call:
+    inputs:
+      title:
+        description: Pull request title from the caller's pull_request event
+        required: true
+        type: string
+permissions: {}
+jobs:
+  pr-title:
+    name: pr-title
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Validate PR title
+        shell: bash
+        env:
+          PR_TITLE: ${{ inputs.title }}
+        run: |
+          pattern='^(feat|fix|refactor|docs|ci|chore|test|perf|build|release|revert)(\([^)]+\))?!?: [^[:space:]].*$'
+          if [[ "$PR_TITLE" == *$'\r'* || "$PR_TITLE" == *$'\n'* ]] || [[ ! "$PR_TITLE" =~ $pattern ]]; then
+            echo "::error::PR title must use type(scope)!: summary with a non-empty summary."
+            echo "Allowed types: feat, fix, refactor, docs, ci, chore, test, perf, build, release, revert."
+            echo "Examples: feat(desktop): 支持预览; fix: 修复退出判定; chore(deps): update dependency"
+            exit 1
+          fi
